@@ -1,0 +1,9 @@
+.carousel-track { 
+  display: flex; 
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 250px; /* Evita colapso en móvil */
+}
+
+@media (min-width: 769px) {
+  .carousel-track { min-height: 400px; } /* Altura escritorio */
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafetería El Mordisco</title>
+    <link rel="stylesheet" href="static/css/all.min.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="icon" href="static/logo/logo.png" type="image/png">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="static/logo/logo.png" alt="Logo El Mordisco" class="logo">
+            <h1>El Mordisco</h1>
+        </div>
+        <nav class="main-nav">
+            <a href="#catalogo">Catálogo</a>
+            <a href="#registro">Registrarse</a>
+            <a href="#login">Iniciar Sesión</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero-carousel" class="carousel-container">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Las imágenes se inyectan automáticamente vía JS -->
+            </div>
+            
+            <button class="carousel-btn carousel-btn-prev" aria-label="Imagen anterior">&#10094;</button>
+            <button class="carousel-btn carousel-btn-next" aria-label="Imagen siguiente">&#10095;</button>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </section>
+
+        <section id="info" class="business-info">
+            <div class="info-card">
+                <i class="fas fa-clock"></i>
+                <h3>Horario</h3>
+                <p>Todos los días de 7:00 AM a 7:00 PM</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Ubicación</h3>
+                <p>Calle Principal #123, Esquina Central</p>
+                <small>(Frente al parque municipal)</small>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h3>Contacto</h3>
+                <p>+53 5555 1234</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Cafetería El Mordisco. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="static/js/carousel.js"></script>
+</body>
+</html>
