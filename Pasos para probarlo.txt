@@ -1,5 +1,0 @@
-Cómo probarlo correctamente
-    Abre la terminal en la carpeta raíz del proyecto.
-    Ejecuta: python -m http.server 8000
-    Ve a: http://localhost:8000
-    Presiona F12 ? Console. Verás:
