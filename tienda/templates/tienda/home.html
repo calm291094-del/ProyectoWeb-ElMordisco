@@ -1,0 +1,35 @@
+{% extends 'tienda/base.html' %}
+{% load static %}
+{% block contenido %}
+<section class="hero">
+    <h1>Bienvenido a la cafetería El Mordisco</h1>
+    <p class="lema">Tu café de siempre, ahora a un clic de distancia.</p>
+</section>
+
+<!-- Carrusel de imágenes de productos (RF01) -->
+<section class="carrusel" id="carrusel">
+    {% for p in destacados %}
+        <div class="diapositiva {% if forloop.first %}visible{% endif %}">
+            {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nombre }}">{% endif %}
+            <p class="rotulo">{{ p.nombre }} — ${{ p.precio }}</p>
+        </div>
+    {% empty %}
+        <div class="diapositiva visible"><p class="rotulo">Catálogo en preparación…</p></div>
+    {% endfor %}
+    <button class="flecha izq" data-mover="-1" aria-label="Anterior">‹</button>
+    <button class="flecha der" data-mover="1" aria-label="Siguiente">›</button>
+    <div class="puntos" id="puntos"></div>
+</section>
+
+<section class="info-local">
+    <div><h3>🕒 Horario</h3><p>{{ horario }}</p></div>
+    <div><h3>📍 Dirección</h3><p>{{ direccion }}</p></div>
+    <div><h3>📞 Teléfono</h3><p>{{ telefono }}</p></div>
+</section>
+
+<section class="cta">
+    <p>¿Quieres pedir? <a href="{% url 'catalogo' %}">Mira el catálogo</a> — para comprar,
+    <a href="{% url 'registro' %}">regístrate</a> en un minuto.</p>
+</section>
+<script src="{% static 'tienda/js/carrusel.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Catálogo — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Catálogo</h1>
+<div class="grilla">
+    {% for p in productos %}
+        <article class="tarjeta {% if p.agotado %}agotado{% endif %}">
+            <!-- RF08: stock = 0 → opacidad reducida + etiqueta roja «Agotado» -->
+            {% if p.agotado %}<span class="etiqueta-agotado">Agotado</span>{% endif %}
+            {% if p.foto %}<img src="{{ p.foto.url }}" alt="{{ p.nombre }}">{% endif %}
+            <h3>{{ p.nombre }}</h3>
+            <p class="desc">{{ p.descripcion }}</p>
+            <p class="precio">${{ p.precio }}</p>
+            {% if mi_usuario and not p.agotado %}
+                <a class="btn" href="{% url 'carrito_agregar' p.pk %}">Añadir al carrito</a>
+            {% elif not mi_usuario %}
+                <a class="btn" href="{% url 'login' %}">Inicia sesión para comprar</a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>No hay productos todavía.</p>
+    {% endfor %}
+</div>
+{% endblock %}

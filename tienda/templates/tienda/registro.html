@@ -1,0 +1,11 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Registrarse — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Crear cuenta</h1>
+<p class="nota">La contraseña debe tener mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</p>
+<form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Registrarse</button>
+</form>
+{% endblock %}

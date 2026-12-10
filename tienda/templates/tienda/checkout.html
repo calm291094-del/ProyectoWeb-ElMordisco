@@ -1,0 +1,15 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Proceder al pago — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Proceder al pago</h1>
+<p class="nota">Total a pagar: <strong>${{ total }}</strong></p>
+<form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acciones">
+        <button class="btn-verde" type="submit">Confirmar pedido</button>
+        <!-- RF15: cancelar la compra antes de confirmar -->
+        <a class="btn-rojo" href="{% url 'carrito' %}">Cancelar compra</a>
+    </div>
+</form>
+{% endblock %}

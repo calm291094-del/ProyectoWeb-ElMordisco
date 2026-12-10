@@ -1,0 +1,20 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Reportes — Panel{% endblock %}
+{% block contenido %}
+<h1>Reporte mensual de ventas</h1>
+<form method="get" class="inline">
+    <label>Mes:
+        <select name="mes" onchange="this.form.submit()">
+            {% for o in opciones %}
+                <option value="{{ o.valor }}" {% if o.valor == mes %}selected{% endif %}>{{ o.texto }}</option>
+            {% endfor %}
+        </select>
+    </label>
+</form>
+<div class="tarjetas-panel">
+    <div><strong>{{ total_pedidos }}</strong><br>pedidos del mes</div>
+    <div><strong>{{ top_nombre }}</strong><br>producto más vendido ({{ top_unidades }} uds.)</div>
+    <div><strong>${{ ingresos|floatformat:2 }}</strong><br>ingresos totales</div>
+</div>
+<p class="nota">Los pedidos cancelados no se cuentan.</p>
+{% endblock %}

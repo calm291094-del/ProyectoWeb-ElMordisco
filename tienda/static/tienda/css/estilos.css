@@ -1,0 +1,154 @@
+/*
+   Hoja de estilos de «El Mordisco» (RNF3, RF16).
+   PALETA DE LA PÁGINA (códigos HEX documentados en el manual):
+   --cafe-oscuro: #4E342E  → encabezado y textos fuertes
+   --cafe:        #6F4E37  → botones principales y vínculos
+   --caramelo:    #C8A165  → acentos, bordes y foco
+   --crema:       #F7EFE0  → fondo general
+   --blanco:      #FFFFFF  → tarjetas y tablas
+   --rojo:        #C0392B  → etiqueta «Agotado», botones de peligro
+   --verde:       #2E7D32  → confirmaciones y acciones positivas
+   --texto:       #2E2A26  → texto normal
+*/
+:root {
+    --cafe-oscuro: #4E342E;
+    --cafe: #6F4E37;
+    --caramelo: #C8A165;
+    --crema: #F7EFE0;
+    --blanco: #FFFFFF;
+    --rojo: #C0392B;
+    --verde: #2E7D32;
+    --texto: #2E2A26;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+/* ---------- cabecera y navegación ---------- */
+.cabecera {
+    background: var(--cafe-oscuro);
+    color: var(--blanco);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--blanco); }
+.logo img { height: 44px; width: auto; }
+.logo span { font-size: 1.5em; font-weight: bold; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.cabecera nav a { color: var(--blanco); text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+.cabecera nav a:hover { background: var(--cafe); }
+.cabecera nav a.destacado { background: var(--caramelo); color: var(--cafe-oscuro); font-weight: bold; }
+.badge { background: var(--rojo); color: var(--blanco); border-radius: 50%; padding: 1px 7px; font-size: .8em; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 16px; }
+
+/* ---------- portada y carrusel (RF01) ---------- */
+.hero { text-align: center; color: var(--cafe-oscuro); }
+.lema { font-style: italic; }
+.carrusel { position: relative; overflow: hidden; border-radius: 12px;
+            background: var(--blanco); border: 3px solid var(--caramelo); }
+.diapositiva { display: none; text-align: center; }
+.diapositiva.visible { display: block; }
+.diapositiva img { width: 100%; max-height: 340px; object-fit: cover; }
+.rotulo { padding: 8px; font-weight: bold; color: var(--cafe); }
+.flecha { position: absolute; top: 45%; border: none; background: var(--caramelo);
+          color: var(--cafe-oscuro); font-size: 1.6em; padding: 6px 12px; cursor: pointer; border-radius: 8px; }
+.flecha.izq { left: 8px; } .flecha.der { right: 8px; }
+.puntos { text-align: center; padding: 8px; }
+.puntos span { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+               background: var(--caramelo); margin: 0 4px; cursor: pointer; }
+.puntos span.actual { background: var(--cafe); }
+
+.info-local { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.info-local div { background: var(--blanco); border-radius: 10px; padding: 10px 14px;
+                  border-left: 5px solid var(--caramelo); }
+.info-local h3 { margin: 4px 0; color: var(--cafe); }
+.cta { text-align: center; margin-top: 16px; }
+
+/* ---------- catálogo (RF08: efecto agotado) ---------- */
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.tarjeta { background: var(--blanco); border-radius: 10px; padding: 12px; position: relative;
+           border: 1px solid #E5DCC9; text-align: center; }
+.tarjeta img { width: 100%; height: 170px; object-fit: cover; border-radius: 8px; }
+.tarjeta .desc { font-size: .9em; }
+.precio { color: var(--cafe); font-size: 1.2em; font-weight: bold; margin: 6px 0; }
+.tarjeta.agotado img, .tarjeta.agotado .desc, .tarjeta.agotado .precio { opacity: 0.35; }
+.etiqueta-agotado {
+    background: var(--rojo); color: var(--blanco); padding: 3px 10px;
+    border-radius: 6px; font-size: .85em; font-weight: bold;
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+}
+.fila-agotada td { opacity: 0.6; }
+
+/* ---------- formularios ---------- */
+.formulario { background: var(--blanco); padding: 16px; border-radius: 10px;
+              max-width: 480px; border: 1px solid #E5DCC9; }
+.formulario p { margin: 8px 0; }
+.formulario label { display: block; font-weight: bold; color: var(--cafe-oscuro); }
+.formulario input, .formulario textarea, .formulario select, .formulario label select {
+    width: 100%; padding: 8px; border: 1px solid var(--caramelo);
+    border-radius: 6px; font-family: inherit; font-size: 1em;
+}
+.formulario ul.errorlist { color: var(--rojo); padding-left: 18px; margin: 4px 0; }
+
+/* ---------- botones ---------- */
+.btn, .btn-verde, .btn-rojo {
+    display: inline-block; padding: 8px 14px; border-radius: 8px;
+    text-decoration: none; border: none; cursor: pointer; font-size: 1em;
+}
+.btn { background: var(--cafe); color: var(--blanco); }
+.btn-verde { background: var(--verde); color: var(--blanco); font-weight: bold; }
+.btn-rojo { background: var(--rojo); color: var(--blanco); }
+.acciones { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.inline { display: inline; }
+
+/* ---------- tablas y mensajes ---------- */
+.tabla { width: 100%; border-collapse: collapse; background: var(--blanco); }
+.tabla th { background: var(--cafe); color: var(--blanco); padding: 8px; text-align: left; }
+.tabla td { border: 1px solid #E5DCC9; padding: 8px; }
+.total { font-weight: bold; color: var(--cafe-oscuro); font-size: 1.1em; }
+.mensajes { list-style: none; padding: 0; }
+.mensajes li { padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; }
+.mensajes .success { background: #E4F1E4; border-left: 5px solid var(--verde); }
+.mensajes .error { background: #F8E7E5; border-left: 5px solid var(--rojo); }
+.mensajes .warning { background: #FBF1DC; border-left: 5px solid var(--caramelo); }
+.mensajes .info { background: #EAF1F8; border-left: 5px solid #6090C0; }
+
+/* ---------- panel admin ---------- */
+.tarjetas-panel { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.tarjetas-panel a, .tarjetas-panel div {
+    background: var(--blanco); border: 2px solid var(--caramelo); border-radius: 10px;
+    padding: 14px; text-align: center; text-decoration: none; color: var(--texto); font-size: 1.1em;
+}
+.pedido { background: var(--blanco); border-radius: 10px; padding: 12px; margin-bottom: 14px;
+          border-left: 6px solid var(--caramelo); }
+.estado { background: var(--caramelo); padding: 3px 10px; border-radius: 6px; font-weight: bold; }
+.mini { width: 60px; height: 45px; object-fit: cover; border-radius: 5px; }
+.exito { background: var(--blanco); border: 2px solid var(--verde); border-radius: 12px; padding: 16px; }
+.nota { font-size: .92em; color: #6B5B4D; }
+.exito .nota { color: var(--verde); }
+
+footer { background: var(--cafe-oscuro); color: var(--blanco); text-align: center;
+         padding: 14px; margin-top: 30px; }
+
+/* ============================================================
+   RNF3 / RF16 — RESPONSIVE: en teléfonos todo se apila en 1 columna
+   ============================================================ */
+@media (max-width: 640px) {
+    .info-local { grid-template-columns: 1fr; }
+    .cabecera { justify-content: center; text-align: center; }
+    .cabecera nav { justify-content: center; }
+    .grilla { grid-template-columns: 1fr; }
+    .tabla { font-size: .9em; }
+    .formulario { max-width: 100%; }
+}

@@ -1,0 +1,15 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}SMS enviados — Panel{% endblock %}
+{% block contenido %}
+<h1>Registro de SMS enviados (RF10)</h1>
+<p class="nota">En esta versión el envío es simulado: cada SMS queda guardado aquí y también
+se imprime en la consola del servidor.</p>
+<table class="tabla">
+    <tr><th>Fecha</th><th>Teléfono</th><th>Mensaje</th></tr>
+    {% for s in sms %}
+    <tr><td>{{ s.fecha|date:"d/m/Y H:i" }}</td><td>{{ s.telefono }}</td><td>{{ s.mensaje }}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">Todavía no se ha enviado ningún SMS.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

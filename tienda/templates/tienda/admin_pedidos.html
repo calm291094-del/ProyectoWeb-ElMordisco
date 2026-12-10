@@ -1,0 +1,32 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Pedidos — Panel{% endblock %}
+{% block contenido %}
+<h1>Pedidos recibidos</h1>
+{% for p in pedidos %}
+<article class="pedido">
+    <header>
+        <strong>#{{ p.pk|stringformat:"05d" }}</strong> — {{ p.id_usuario.nombre }}
+        ({{ p.fecha|date:"d/m/Y H:i" }}) · {{ p.get_tipo_entrega_display }} ·
+        {{ p.get_metodo_pago_display }}
+        <span class="estado">{{ p.estado }}</span>
+    </header>
+    <p>
+        {% for d in p.detalles.all %}{{ d.cantidad }} × {{ d.id_producto.nombre }} · {% endfor %}
+        <strong>${{ p.total }}</strong>
+    </p>
+    {% if p.direccion_envio %}<p class="nota">📍 {{ p.direccion_envio }}</p>{% endif %}
+    <!-- RF13: actualizar estado y notificar al cliente por SMS -->
+    <form method="post" action="{% url 'admin_pedido_estado' p.pk %}" class="inline">
+        {% csrf_token %}
+        <label>Estado:
+            <select name="estado">
+                {% for e in estados %}<option value="{{ e.0 }}" {% if e.0 == p.estado %}selected{% endif %}>{{ e.0 }}</option>{% endfor %}
+            </select>
+        </label>
+        <button class="btn" type="submit">Actualizar y notificar por SMS</button>
+    </form>
+</article>
+{% empty %}
+<p>No hay pedidos todavía.</p>
+{% endfor %}
+{% endblock %}

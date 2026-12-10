@@ -1,0 +1,13 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Panel del administrador — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Panel del administrador</h1>
+<div class="tarjetas-panel">
+    <a href="{% url 'admin_productos' %}"><strong>{{ productos }}</strong> productos<br>
+        <small>{{ agotados }} agotado(s)</small></a>
+    <a href="{% url 'admin_usuarios' %}"><strong>{{ usuarios }}</strong> usuarios</a>
+    <a href="{% url 'admin_pedidos' %}"><strong>{{ pedidos_pendientes }}</strong> pedidos pendientes</a>
+    <a href="{% url 'admin_reportes' %}">Reportes mensuales</a>
+    <a href="{% url 'admin_sms' %}"><strong>{{ sms }}</strong> SMS enviados</a>
+</div>
+{% endblock %}

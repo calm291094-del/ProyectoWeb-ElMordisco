@@ -1,0 +1,11 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Nueva contraseña — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Nueva contraseña</h1>
+{% if usuario %}<p class="nota">Enviado al móvil registrado de {{ usuario.nombre }}.</p>{% endif %}
+<form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Guardar contraseña</button>
+</form>
+{% endblock %}

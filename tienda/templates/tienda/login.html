@@ -1,0 +1,12 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Iniciar sesión — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Iniciar sesión</h1>
+<form method="post" class="formulario">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Entrar</button>
+</form>
+<p><a href="{% url 'recuperar' %}">¿Olvidaste tu contraseña?</a></p>
+<p class="nota">Si fallas 3 veces, tu cuenta se bloquea por 1 hora (seguridad pedida por el cliente).</p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Usuarios — Panel{% endblock %}
+{% block contenido %}
+<h1>Gestionar usuarios</h1>
+<p><a class="btn-verde" href="{% url 'admin_usuario_nuevo' %}">Agregar nuevo usuario</a></p>
+<table class="tabla">
+    <tr><th>ID</th><th>Nombre</th><th>Teléfono</th><th>CI</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr>
+    {% for u in usuarios %}
+    <tr>
+        <td>{{ u.pk }}</td>
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.telefono }}</td>
+        <td>{{ u.carnet_identidad }}</td>
+        <td>{{ u.id_rol }}</td>
+        <td>{{ u.activo|yesno:'Sí,No' }}</td>
+        <td>
+            <a class="btn" href="{% url 'admin_usuario_editar' u.pk %}">Editar</a>
+            <form method="post" action="{% url 'admin_usuario_eliminar' u.pk %}" class="inline"
+                  onsubmit="return confirm('¿Eliminar la cuenta de {{ u.nombre|escapejs }}?');">
+                {% csrf_token %}
+                <button class="btn-rojo" type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Mi historial — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Mi historial de pedidos</h1>
+<p class="nota">{{ nota }}</p>
+{% for p in pedidos %}
+<article class="pedido">
+    <header>
+        <strong>Pedido #{{ p.pk|stringformat:"05d" }}</strong> — {{ p.fecha|date:"d/m/Y H:i" }}
+        <span class="estado">{{ p.estado }}</span>
+        {% if p.cancelable %}<a class="btn-rojo" href="{% url 'pedido_cancelar' p.pk %}">Cancelar pedido</a>{% endif %}
+    </header>
+    <table class="tabla">
+        <tr><th>Producto</th><th>Cantidad</th><th>Subtotal</th></tr>
+        {% for d in p.detalles.all %}
+        <tr><td>{{ d.id_producto.nombre }}</td><td>{{ d.cantidad }}</td>
+            <td>${{ d.subtotal|floatformat:2 }}</td></tr>
+        {% endfor %}
+        <tr><td colspan="2" class="total">Total ({{ p.get_tipo_entrega_display }})</td>
+            <td class="total">${{ p.total }}</td></tr>
+    </table>
+</article>
+{% empty %}
+<p>No tienes pedidos en los últimos {{ dias }} días.</p>
+{% endfor %}
+{% endblock %}

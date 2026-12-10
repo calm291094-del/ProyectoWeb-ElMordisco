@@ -1,0 +1,34 @@
+{% extends 'tienda/base.html' %}
+{% block titulo %}Carrito — El Mordisco{% endblock %}
+{% block contenido %}
+<h1>Tu carrito</h1>
+{% if items %}
+<table class="tabla">
+    <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+    {% for it in items %}
+    <tr>
+        <td>{{ it.producto.nombre }}</td>
+        <td>${{ it.producto.precio }}</td>
+        <td>
+            <!-- RF05: modificar cantidad; JavaScript recarga al cambiar -->
+            <form method="post" action="{% url 'carrito_cantidad' it.producto.pk %}" class="inline">
+                {% csrf_token %}
+                <input type="number" name="cantidad" value="{{ it.cantidad }}" min="0" max="99"
+                       onchange="this.form.submit()">
+            </form>
+        </td>
+        <td>${{ it.subtotal|floatformat:2 }}</td>
+        <td><a class="btn-rojo" href="{% url 'carrito_eliminar' it.producto.pk %}">Eliminar</a></td>
+    </tr>
+    {% endfor %}
+    <tr><td colspan="3" class="total">TOTAL</td><td class="total">${{ total }}</td><td></td></tr>
+</table>
+<div class="acciones">
+    <a class="btn" href="{% url 'catalogo' %}">Seguir comprando</a>
+    <a class="btn-verde" href="{% url 'checkout' %}">Proceder al pago</a>
+    <a class="btn-rojo" href="{% url 'carrito_vaciar' %}">Vaciar carrito</a>
+</div>
+{% else %}
+<p>Tu carrito está vacío. <a href="{% url 'catalogo' %}">Añade productos antes de proceder al pago.</a></p>
+{% endif %}
+{% endblock %}
